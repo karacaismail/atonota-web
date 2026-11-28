@@ -171,8 +171,9 @@ test('keeps the keyboard choice when the list opens under a resting pointer', as
   await page.mouse.move(point.x, point.y);
   await page.keyboard.press('Enter');
   const form = page.getByRole('region', { name: 'Yeni bağlantı' });
-  await expect(form.getByText('Anthropic', { exact: true })).toBeVisible();
-  await expect(form.getByText('Ollama', { exact: true })).toHaveCount(0);
+  // The chosen value carries its label in `title`.
+  await expect(form.getByTitle('Anthropic', { exact: true })).toBeVisible();
+  await expect(form.getByTitle('Ollama', { exact: true })).toHaveCount(0);
 });
 
 test('shows "Invalid key" for a rejected key', async ({ page }) => {

@@ -55,6 +55,7 @@ Dropdown açılış hareketi için `@keyframes atonota-dropdown-in` tanımlıdı
 
 - `@/engines/hit-area` dokunma alanı motorudur (R1–R11). Input için `<Input suffix={<HitSuffix />} />` kullanın.
 - `@/engines/focus-mode` görünür odak modudur. Tab açar, pointerdown kapatır.
+- `@/engines/resting-pointer` duran işaretçi motorudur. İşaretçi oynamadıysa açılır listede klavye seçimini korur.
 - `@/engines/focus-dim` odak perdesidir. `useFocusDim(open, key)` kancasını çağırın. Açan öğeye `focus-dim-source` sınıfı verin.
 
 ## Deneme sayfaları ve testler
