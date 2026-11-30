@@ -4,8 +4,11 @@
  * The select list makes the option under that event active, so a keyboard choice changes
  * although nobody touched the mouse (AJA-2654).
  * Rule: after a key press the keyboard leads. A `mousemove` inside a select list is dropped
- * while the pointer stays at the same screen point. A real move, a wheel turn or a press
+ * while the pointer stays at the same viewport point. A real move, a wheel turn or a press
  * gives the lead back to the pointer. Clicks are never dropped.
+ * The point is `clientX` and `clientY`. Linux WebKit under Playwright reports `screenX` and
+ * `screenY` as 0 on every move, so a screen point never changes there (AJA-3577).
+ * A resting pointer keeps its viewport point: the list opens without a scroll.
  */
 const LIST_SELECTOR = '.ant-select-dropdown';
 
@@ -25,9 +28,9 @@ function onPointerIntent(): void {
 }
 
 function onMouseMove(event: MouseEvent): void {
-  const moved = event.screenX !== lastX || event.screenY !== lastY;
-  lastX = event.screenX;
-  lastY = event.screenY;
+  const moved = event.clientX !== lastX || event.clientY !== lastY;
+  lastX = event.clientX;
+  lastY = event.clientY;
   if (moved) {
     keyboardLeads = false;
     return;
