@@ -3,7 +3,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startRestingPointer } from './resting-pointer';
 
 function move(target: Element, x: number, y: number) {
-  target.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, screenX: x, screenY: y }));
+  target.dispatchEvent(
+    new MouseEvent('mousemove', { bubbles: true, clientX: x, clientY: y, screenX: x, screenY: y }),
+  );
+}
+
+/** Linux WebKit under Playwright reports `screenX` and `screenY` as 0 on every move (AJA-3577). */
+function moveWithoutScreen(target: Element, x: number, y: number) {
+  target.dispatchEvent(
+    new MouseEvent('mousemove', { bubbles: true, clientX: x, clientY: y, screenX: 0, screenY: 0 }),
+  );
 }
 
 function key(name: string) {
@@ -49,6 +58,22 @@ describe('duran işaretçi motoru', () => {
     // Gerçek hareketten sonra işaretçi yeniden söz sahibidir.
     move(option, 61, 501);
     expect(heard).toHaveBeenCalledTimes(2);
+  });
+
+  it('ekran konumu hep 0 olsa da gerçek hareketi iletir', () => {
+    moveWithoutScreen(outside, 69, 73);
+    key('ArrowDown');
+    heard.mockClear();
+    moveWithoutScreen(option, 160, 484);
+    expect(heard).toHaveBeenCalledTimes(1);
+  });
+
+  it('ekran konumu hep 0 olsa da yerinde duran işaretçiyi engeller', () => {
+    moveWithoutScreen(option, 160, 484);
+    key('ArrowUp');
+    heard.mockClear();
+    moveWithoutScreen(option, 160, 484);
+    expect(heard).not.toHaveBeenCalled();
   });
 
   it('klavye kullanılmadıysa yerinde duran işaretçiyi engellemez', () => {
