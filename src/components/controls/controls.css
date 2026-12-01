@@ -125,7 +125,15 @@
   min-block-size: var(--btn-h-lg);
 }
 
-/* The item row is our own element, so no antd inner class or `!important` is needed. */
+/*
+ * The item row and its cells are our own elements, so no antd inner class or `!important` is needed.
+ * Each cell keeps the line box and the text direction isolation of a block element.
+ */
+.atonota-dropdown-row,
+.atonota-dropdown-cell {
+  unicode-bidi: isolate;
+}
+
 .atonota-dropdown-row {
   display: inline-flex;
   flex-wrap: wrap;

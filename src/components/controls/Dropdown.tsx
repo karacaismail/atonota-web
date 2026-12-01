@@ -169,10 +169,24 @@ function ActionDropdown({
           className="atonota-dropdown-row"
           data-direction={style === 'described' ? 'vertical' : 'horizontal'}
         >
-          <span>{item.label}</span>
-          {style === 'described' && item.description && <small>{item.description}</small>}
-          {style === 'shortcut' && item.shortcut && <kbd>{item.shortcut}</kbd>}
-          {style === 'selectable' && selectedKey === item.key && <Check aria-hidden />}
+          <span className="atonota-dropdown-cell">
+            <span>{item.label}</span>
+          </span>
+          {style === 'described' && item.description && (
+            <span className="atonota-dropdown-cell">
+              <small>{item.description}</small>
+            </span>
+          )}
+          {style === 'shortcut' && item.shortcut && (
+            <span className="atonota-dropdown-cell">
+              <kbd>{item.shortcut}</kbd>
+            </span>
+          )}
+          {style === 'selectable' && selectedKey === item.key && (
+            <span className="atonota-dropdown-cell">
+              <Check aria-hidden />
+            </span>
+          )}
         </span>
       ),
     };
