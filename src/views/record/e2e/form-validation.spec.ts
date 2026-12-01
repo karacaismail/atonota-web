@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../../../../tests/setup/playwright-fixtures';
 
-const FORM = '/src/views/record/harness/?scenario=leave';
+const FORM = '/src/views/record/harness/?scenario=leave&lang=tr';
 
 test('leave sections announce errors and focus the first invalid field on every submit', async ({
   page,

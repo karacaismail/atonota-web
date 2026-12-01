@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '../../../../tests/setup/playwright-fixtures';
 
-const FORM = '/src/views/record/harness/?scenario=leave&assist=1';
+const FORM = '/src/views/record/harness/?scenario=leave&assist=1&lang=tr';
 
 // Linux Chromium draws text with coloured subpixel edges. The right edge of each letter is blue,
 // so the ring probe below would count letters as a ring. Grayscale text keeps the probe honest.

@@ -9,7 +9,7 @@ import '@fontsource/jetbrains-mono/400.css';
 
 import { StrictMode, useState } from 'react';
 
-import { FALLBACK_LANGUAGE } from '@/app/locale';
+import { resolveLanguage } from '@/app/locale';
 
 import { createRoot } from 'react-dom/client';
 import { EMPTY_LEAVE_CONTEXT, LEAVE_CONTEXT, LEAVE_META } from './leaveFixture';
@@ -241,6 +241,9 @@ export function HarnessApp() {
   const params = new URLSearchParams(window.location.search);
   const themeMode = params.get('theme') === 'dark' ? 'dark' : 'light';
   const scenario = params.get('scenario') ?? 'ready';
+  // The page language comes from the `lang` query parameter. Example: `?lang=tr`.
+  // Without the parameter the fallback language applies, as in the application.
+  const locale = resolveLanguage(params.get('lang'));
   const isLeave = scenario === 'leave' || scenario === 'leave-prefill';
   // Exercise the production mapper with a fake shared client. No network request is made.
   const contextAdapter = createFrappeRecordAdapter({
@@ -338,7 +341,7 @@ export function HarnessApp() {
           createMode
           adapter={adapter}
           themeMode={themeMode}
-          locale={FALLBACK_LANGUAGE}
+          locale={locale}
           breadcrumbs={[]}
           {...(params.get('assist') === '1'
             ? { onAssistField: () => setAssistCalls((count) => count + 1) }
@@ -350,7 +353,7 @@ export function HarnessApp() {
           {...(scenario === 'empty' ? {} : { name: `HR-EXP-000${currentIndex}` })}
           adapter={adapter}
           themeMode={themeMode}
-          locale={FALLBACK_LANGUAGE}
+          locale={locale}
           navigator={{
             currentIndex,
             totalCount: 1284,

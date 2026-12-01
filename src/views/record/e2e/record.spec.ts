@@ -5,7 +5,7 @@ import { expect, test } from '../../../../tests/setup/playwright-fixtures';
  * Kayıt deneme sayfası. e2e derlemesi sayfayı bu yolda sunar (vite.config.ts, e2eInputs).
  * Testler kök Playwright kapısında koşar; ayrı ayar dosyası yoktur (AGENTS.md).
  */
-const HARNESS = '/src/views/record/harness/';
+const HARNESS = '/src/views/record/harness/?lang=tr';
 
 async function overflowX(page: Page): Promise<number> {
   return page.evaluate(
@@ -164,7 +164,7 @@ test.describe('imza alanı ve bağlantı araması', () => {
   });
 
   test('bağlantı araması hata alınca hata metni ve Yeniden dene gösterir', async ({ page }) => {
-    await page.goto(`${HARNESS}?linkError=1`);
+    await page.goto(`${HARNESS}&linkError=1`);
     await expect(page.getByRole('heading', { level: 1, name: 'Örnek Kişi' })).toBeVisible();
 
     const deptSelector = page.locator('[data-fieldname="department"] .ant-select-selector');
