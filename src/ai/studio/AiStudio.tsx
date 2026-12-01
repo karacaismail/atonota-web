@@ -353,7 +353,11 @@ function StudioInner({ transport, source }: { transport: AgentTransport; source:
           <h1 className="ai-title" id={titleId}>
             AI Studio
           </h1>
-          <Tag bordered={false} color={source.simulated ? 'warning' : 'processing'}>
+          <Tag
+            className="ai-head-tag"
+            bordered={false}
+            color={source.simulated ? 'warning' : 'processing'}
+          >
             {source.label}
           </Tag>
           {!wide && (
