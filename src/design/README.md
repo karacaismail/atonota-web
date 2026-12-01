@@ -11,6 +11,8 @@ Tek karar kaynağı `design/source/control-size-config.json` dosyasıdır. Bu kl
 5. antd bileşenleri temayı `AppProviders` içinden alır. antd'nin kendi odak çerçevesi tema düzeyinde kapalıdır. Ek odak stili yazmayın.
 6. Yatay kayması gereken tablo ya da geniş içeriği `data-scroll-x` kapsayıcısına alın. Kapsayıcıya `tabIndex={0}`, `role="region"` ve erişilebilir ad verin. Taşma testi bu kapsayıcının içini saymaz.
 7. Metin bağlantılarının altı çizilidir. Odaklanınca çizgi 2 px vurgu rengi (`--color-ink`) olur. Menü görünümlü bağlantı bu kuralın dışındadır. Böyle bir bağlantıya `data-nav-link` özelliğini verin. Örnek: kabuk menüsünün bağlantıları. Bu bağlantı kendi tek odak göstergesini taşır.
+8. Stil dosyasında antd'nin iç sınıfını (`.ant-`) seçici olarak yazmayın. Önce tokenı, sonra bileşenin `className`, `classNames` ve `styles` alanlarını kullanın. Var olan seçiciler `scripts/style-gate.baseline.json` listesindedir. Liste yalnız küçülür. Yeni bir `.ant-` seçicisi yazılırsa `npm run lint` başarısız olur (`scripts/style-gate.mjs`). Seçiciyi silince kaydını `node scripts/style-gate.mjs --prune` komutuyla silin.
+9. `!important` yazmayın. Zorunluysa bildirimin üstüne ya da yanına gerekçe yorumu yazın: `important-gate: neden=<en az 10 karakter>`. Yorum yalnız kendi bildirimini kapsar. Gerekçesiz `!important` yazılırsa `npm run lint` başarısız olur.
 
 ## Değişken listesi
 

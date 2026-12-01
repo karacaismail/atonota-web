@@ -322,12 +322,12 @@ function reducedMotionCss(): string {
     '   geçiş bile açılır panel konum ölçümünü (getBoundingClientRect) ara değerde yakalar. */',
     '@media (prefers-reduced-motion: reduce) {',
     '  *, *::before, *::after {',
-    '    animation-duration: 0s !important;',
-    '    animation-delay: 0s !important;',
-    '    animation-iteration-count: 1 !important;',
-    '    transition-duration: 0s !important;',
-    '    transition-delay: 0s !important;',
-    '    scroll-behavior: auto !important;',
+    '    animation-duration: 0s !important;', // important-gate: neden=the user preference must beat every component rule
+    '    animation-delay: 0s !important;', // important-gate: neden=the user preference must beat every component rule
+    '    animation-iteration-count: 1 !important;', // important-gate: neden=the user preference must beat every component rule
+    '    transition-duration: 0s !important;', // important-gate: neden=the user preference must beat every component rule
+    '    transition-delay: 0s !important;', // important-gate: neden=the user preference must beat every component rule
+    '    scroll-behavior: auto !important;', // important-gate: neden=the user preference must beat every component rule
     '  }',
     '}',
   ].join('\n');

@@ -72,7 +72,7 @@
   margin-left: auto;
 }
 
-.ai-head .ant-tag {
+.ai-head-tag {
   flex-shrink: 0;
   margin: 0;
 }
@@ -258,7 +258,7 @@
   color: var(--ai-text-2);
 }
 
-.ai-mode .ant-radio-group {
+.ai-mode-group {
   display: flex;
   flex-wrap: wrap;
   row-gap: var(--ai-gap-xs);
@@ -326,7 +326,7 @@
   gap: var(--ai-gap-sm);
 }
 
-.ai-convs .ant-conversations {
+.ai-convs-list {
   padding: 0;
 }
 

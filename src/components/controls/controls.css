@@ -1,11 +1,3 @@
-.atonota-button.ant-btn-sm {
-  font-weight: var(--font-weight-sm);
-}
-
-.atonota-button.ant-btn-lg {
-  font-weight: var(--font-weight-lg);
-}
-
 /* Only the popup panel has a shadow (AJA-998). Controls are flat in every state. */
 .atonota-button.ant-btn,
 .atonota-tabs.ant-segmented,
@@ -92,7 +84,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .atonota-control-popup {
+    /* important-gate: neden=antd motion classes are more specific and the user preference must win */
     animation: none !important;
+    /* important-gate: neden=antd motion classes are more specific and the user preference must win */
     transition: none !important;
   }
 }
@@ -131,9 +125,25 @@
   min-block-size: var(--btn-h-lg);
 }
 
-.atonota-dropdown-popup .ant-dropdown-menu-item .ant-space {
+/*
+ * The item row and its cells are our own elements, so no antd inner class or `!important` is needed.
+ * Each cell keeps the line box and the text direction isolation of a block element.
+ */
+.atonota-dropdown-row,
+.atonota-dropdown-cell {
+  unicode-bidi: isolate;
+}
+
+.atonota-dropdown-row {
+  display: inline-flex;
   flex-wrap: wrap;
-  column-gap: var(--radius) !important;
+  align-items: center;
+  column-gap: var(--radius);
+}
+
+.atonota-dropdown-row[data-direction='vertical'] {
+  flex-direction: column;
+  align-items: normal;
 }
 
 .atonota-dropdown-popup
@@ -151,6 +161,7 @@ html[data-focus-mode='keyboard'] .atonota-input.ant-input-affix-wrapper:has(inpu
 html[data-focus-mode='keyboard']
   .atonota-select.ant-select:has(input:focus-visible)
   .ant-select-selector {
+  /* important-gate: neden=must beat the flat-control rule below, which is itself important */
   box-shadow: inset 0 calc(-1 * var(--focus-indicator-size)) 0 0 var(--focus-indicator-color) !important;
 }
 
@@ -158,6 +169,7 @@ html[data-focus-mode='keyboard']
 .atonota-number.ant-input-number,
 .atonota-select.ant-select .ant-select-selector {
   /* Replace the Ant variant shadow, including its focus and validation states. */
+  /* important-gate: neden=antd sets the shadow per variant, status and state with longer selectors */
   box-shadow: none !important;
 }
 
@@ -253,6 +265,7 @@ a.atonota-link[data-size='large'] {
   html[data-focus-mode='keyboard']
     .atonota-select.ant-select:has(input:focus-visible)
     .ant-select-selector {
+    /* important-gate: neden=forced colours show the outline only, so the important focus bar is removed */
     box-shadow: none !important;
   }
 
@@ -406,6 +419,7 @@ a.atonota-link[data-size='large'] {
   .atonota-checkbox-group .ant-checkbox-wrapper,
   .atonota-radio.ant-radio-wrapper,
   .atonota-switch {
+    /* important-gate: neden=choice rows set their locked height inline and only important beats inline */
     min-block-size: var(--hit-target) !important;
   }
 
