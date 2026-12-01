@@ -84,18 +84,18 @@ Bu ekran canlı sunucuya bağlanmaz. Deneme ekranı üretim paketine girmez.
 Ekranın yolu şöyledir:
 
 ```text
-/src/views/record/harness/?scenario=leave&lang=tr
+/src/views/record/harness/?scenario=leave
 ```
 
 Yeni kayıt bilgilerini deneyen ekranın yolu şöyledir:
 
 ```text
-/src/views/record/harness/?scenario=leave-prefill&lang=tr
+/src/views/record/harness/?scenario=leave-prefill
 ```
 
 Bu ekran, ortak API istemcisini sahte bir istemciyle değiştirir.
 Ekran, üretimde kullanılan yanıt denetimini çalıştırır.
-Adresteki `lang=tr` ekranı Türkçe açar. `lang` yazılmazsa ekran yedek dille açılır.
+`lang` yazılmazsa deneme ekranı Türkçe açılır. Adrese `&lang=en` eklenirse ekran İngilizce açılır.
 Adrese `&context=empty` eklenirse bilgiler boş gelir.
 Adrese `&context=zero` eklenirse bakiye sıfır gelir.
 Adrese `&context=no-allocation` eklenirse izin türü ve bakiye boş gelir.

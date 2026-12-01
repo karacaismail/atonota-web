@@ -241,9 +241,10 @@ export function HarnessApp() {
   const params = new URLSearchParams(window.location.search);
   const themeMode = params.get('theme') === 'dark' ? 'dark' : 'light';
   const scenario = params.get('scenario') ?? 'ready';
-  // The page language comes from the `lang` query parameter. Example: `?lang=tr`.
-  // Without the parameter the fallback language applies, as in the application.
-  const locale = resolveLanguage(params.get('lang'));
+  // The page language comes from the `lang` query parameter. Example: `?lang=en`.
+  // Without the parameter this test page opens in Turkish. The browser tests expect Turkish text.
+  // The application fallback language is unchanged.
+  const locale = resolveLanguage(params.get('lang') ?? 'tr');
   const isLeave = scenario === 'leave' || scenario === 'leave-prefill';
   // Exercise the production mapper with a fake shared client. No network request is made.
   const contextAdapter = createFrappeRecordAdapter({

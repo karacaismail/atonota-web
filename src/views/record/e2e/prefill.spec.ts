@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../../../../tests/setup/playwright-fixtures';
 
-const FORM = '/src/views/record/harness/?scenario=leave-prefill&lang=tr';
+const FORM = '/src/views/record/harness/?scenario=leave-prefill';
 
 for (const theme of ['light', 'dark']) {
   test(`new leave shows actual defaults and linked sources (${theme})`, async ({
