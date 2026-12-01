@@ -326,7 +326,7 @@ function Toolbar(p: PageHeaderProps) {
             onChange={(e) => p.onSearchChange?.(e.target.value)}
           />
           <Button className="shell-hd-filter" icon={<Funnel aria-hidden="true" />}>
-            {t.header.filter}
+            <span className="shell-hd-filter-label">{t.header.filter}</span>
             {filters.length > 0 && <span className="shell-hd-badge">{filters.length}</span>}
           </Button>
         </div>

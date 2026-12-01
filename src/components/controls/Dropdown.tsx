@@ -165,12 +165,15 @@ function ActionDropdown({
       icon: item.icon,
       danger: item.danger ?? false,
       label: (
-        <Space direction={style === 'described' ? 'vertical' : 'horizontal'} size={0}>
+        <span
+          className="atonota-dropdown-row"
+          data-direction={style === 'described' ? 'vertical' : 'horizontal'}
+        >
           <span>{item.label}</span>
           {style === 'described' && item.description && <small>{item.description}</small>}
           {style === 'shortcut' && item.shortcut && <kbd>{item.shortcut}</kbd>}
           {style === 'selectable' && selectedKey === item.key && <Check aria-hidden />}
-        </Space>
+        </span>
       ),
     };
   }
