@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../../../tests/setup/playwright-fixtures';
+import { settle } from '../../../tests/setup/settle';
 
 const isCompact = (page: Page) => {
   const v = page.viewportSize();
@@ -39,7 +40,7 @@ test.describe('yatay taşma', () => {
           'Örnek veri 3',
         );
       }
-      await page.waitForTimeout(400);
+      await settle(page);
       expect(await overflowX(page)).toBeLessThanOrEqual(0);
     });
   }
@@ -69,7 +70,7 @@ test.describe('klavye ile flyout', () => {
     // F1: adjoins the sidebar's right edge with an 8 px gap.
     // F6: measured once the animation finishes.
     await expect(fly).toHaveCSS('opacity', '1');
-    await page.waitForTimeout(250);
+    await settle(page);
     const sb = await page.locator('.shell-sb').boundingBox();
     const fb = await fly.boundingBox();
     expect(sb && fb && Math.round(fb.x - (sb.x + sb.width))).toBe(8);
@@ -286,7 +287,7 @@ test.describe('header ve sayfalar', () => {
           'Örnek veri 3',
         );
       }
-      await page.waitForTimeout(400);
+      await settle(page);
       const min = await page.evaluate(() => {
         let m = Infinity;
         for (const el of document.querySelectorAll<HTMLElement>('.shell *')) {

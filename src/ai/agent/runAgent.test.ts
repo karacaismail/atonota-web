@@ -64,21 +64,30 @@ describe('runAgent', () => {
   });
 
   it('adımlar sürerken iptal edilince durur ve sonra güncelleme göndermez', async () => {
-    const controller = new AbortController();
-    const onUpdate = vi.fn((m: AssistantMessage) => {
-      if (m.steps.length === 1) controller.abort();
-    });
-    const result = await runAgent({
-      transport: createMockTransport({ delayMs: 5 }),
-      request: request('Geciken siparişleri bul'),
-      signal: controller.signal,
-      onUpdate,
-    });
-    expect(result.phase).toBe('cancelled');
-    expect(result.ui).toEqual([]);
-    expect(onUpdate).toHaveBeenCalledTimes(1);
-    await new Promise((r) => setTimeout(r, 30));
-    expect(onUpdate).toHaveBeenCalledTimes(1);
+    // Fake clock: the mock stream's timers fire when the clock moves. The test does not wait.
+    vi.useFakeTimers();
+    try {
+      const controller = new AbortController();
+      const onUpdate = vi.fn((m: AssistantMessage) => {
+        if (m.steps.length === 1) controller.abort();
+      });
+      const running = runAgent({
+        transport: createMockTransport({ delayMs: 5 }),
+        request: request('Geciken siparişleri bul'),
+        signal: controller.signal,
+        onUpdate,
+      });
+      await vi.advanceTimersByTimeAsync(1_000);
+      const result = await running;
+      expect(result.phase).toBe('cancelled');
+      expect(result.ui).toEqual([]);
+      expect(onUpdate).toHaveBeenCalledTimes(1);
+      // A late chunk would arrive within this time. No update may follow the cancel.
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(onUpdate).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('metin akarken iptal edilince yazılan metni korur, blokları göstermez', async () => {
