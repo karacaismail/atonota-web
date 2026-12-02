@@ -96,18 +96,16 @@
 
 /*
  * B1: a long sign-out label wraps inside the button. antd keeps button text on one line.
- * Why here: in antd 5.29.3 the Button `classNames` prop only reaches the icon, not the label.
- * Remove these two rules when antd gives Button a `classNames` slot for the label text
- * (or `styles` for it); then pass the same values through that slot in the component.
+ * The button and its label carry our own classes, so no antd inner class is needed (AD-2).
  */
-.shell-signout .ant-btn {
+.shell-signout-btn {
   height: auto;
   min-height: var(--shell-hd-btn-h);
   white-space: normal;
   text-align: start;
 }
 
-.shell-signout .ant-btn > span:not(.ant-btn-icon) {
+.shell-signout-label {
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -1566,18 +1564,17 @@ html:has(.shell[data-layout='compact']) {
 
 /*
  * A long filter label wraps inside the button. The button never grows past its row.
- * Why here: in antd 5.29.3 the Button `classNames` prop only reaches the icon, not the label.
- * Remove these two rules when antd gives Button a `classNames` slot for the label text
- * (or `styles` for it); then pass the same values through that slot in the component.
+ * The button and its label carry our own classes, so no antd inner class is needed (AD-2).
  */
-.shell-hd-filter.ant-btn {
+.shell-hd-filter {
   max-width: 100%;
   height: auto;
   min-height: var(--shell-hd-btn-h);
   white-space: normal;
 }
 
-.shell-hd-filter.ant-btn > span:not(.ant-btn-icon) {
+.shell-hd-filter-label,
+.shell-hd-filter > .shell-hd-badge {
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -2008,8 +2005,10 @@ html:has(.shell[data-layout='compact']) {
   .shell *::after,
   .shell-dim,
   .shell-fly {
-    animation: none !important; /* The user preference stops all motion. */
-    transition: none !important; /* The user preference stops all motion. */
+    /* important-gate: neden=the user preference stops all motion, whatever the selector */
+    animation: none !important;
+    /* important-gate: neden=the user preference stops all motion, whatever the selector */
+    transition: none !important;
   }
 }
 

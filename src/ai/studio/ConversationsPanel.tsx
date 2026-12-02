@@ -28,6 +28,7 @@ export function ConversationsPanel({
         Yeni sohbet
       </Button>
       <Conversations
+        className="ai-convs-list"
         items={items}
         activeKey={activeKey}
         onActiveChange={onSelect}
