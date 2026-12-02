@@ -188,14 +188,32 @@ describe('yapay zekâ sağlayıcı bağlantıları (model geçidi)', () => {
 
   it('model geçidinin süresini kullanır; genel süreden uzun deneme kesilmez', async () => {
     mockServer.use(
-      http.post('*/api/method/platform_core.api.model.check_connection', async () => {
-        await new Promise((resolve) => setTimeout(resolve, 1_300));
-        return HttpResponse.json({
+      http.post('*/api/method/platform_core.api.model.check_connection', () =>
+        HttpResponse.json({
           message: { api: 'A', status: 'connected', checked_at: 'x', models_visible: 1 },
-        });
-      }),
+        }),
+      ),
     );
-    const { api } = setup();
-    await expect(api.checkProviderConnection('A')).resolves.toMatchObject({ status: 'connected' });
+    // No slow server and no wait: the general timeout has already expired when it is created.
+    // The model gateway timeout never expires. The call succeeds only with the gateway timeout.
+    const timeout = vi
+      .spyOn(AbortSignal, 'timeout')
+      .mockImplementation((ms) =>
+        ms === config.timeoutMs
+          ? AbortSignal.abort(new DOMException('süre doldu', 'TimeoutError'))
+          : new AbortController().signal,
+      );
+    try {
+      const { api } = setup();
+      await expect(api.checkProviderConnection('A')).resolves.toMatchObject({
+        status: 'connected',
+      });
+      expect(timeout).toHaveBeenCalledWith(config.modelTimeoutMs);
+      expect(timeout).not.toHaveBeenCalledWith(config.timeoutMs);
+      // The same spy cuts an ordinary request. So the test can tell the two timeouts apart.
+      await expect(api.listAiConnections()).rejects.toMatchObject({ kind: 'timeout' });
+    } finally {
+      timeout.mockRestore();
+    }
   });
 });
