@@ -142,6 +142,40 @@ test('adds an API with the keyboard, saves, then checks it live', async ({ page,
   expect(layout).toBe(true);
 });
 
+test('keeps the keyboard choice when the list opens under a resting pointer', async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.getByRole('heading', { name: TITLE, level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'API ekle' }).click();
+  await chooseByKeyboard(page, 'Kategori', 'AI LLM');
+  await page.getByLabel('Sağlayıcı', { exact: true }).focus();
+  await page.keyboard.press('ArrowDown');
+  const option = (name: string) => page.locator(`.ant-select-item-option[title="${name}"]`);
+  const active = /ant-select-item-option-active/;
+  await expect(option('OpenAI')).toHaveClass(active);
+  // The list has stopped moving: the measured point stays on the same option.
+  const list = page.locator('.ant-select-dropdown', { has: option('Ollama') });
+  await expect(list).not.toHaveClass(/ant-slide-up/);
+  const box = await option('Ollama').boundingBox();
+  if (!box) throw new Error('The "Ollama" option has no box.');
+  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  // A real pointer move still makes the option under it active.
+  await page.mouse.move(point.x, point.y);
+  await expect(option('Ollama')).toHaveClass(active);
+  // The keyboard takes over: three steps up reach "Anthropic".
+  for (const name of ['OpenAI uyumlu hizmet', 'Google Gemini', 'Anthropic']) {
+    await page.keyboard.press('ArrowUp');
+    await expect(option(name)).toHaveClass(active);
+  }
+  // The pointer has not moved. The browser still reports a move at the same point.
+  // WebKit does this by itself when the layout under the pointer changes (AJA-2654).
+  await page.mouse.move(point.x, point.y);
+  await page.keyboard.press('Enter');
+  const form = page.getByRole('region', { name: 'Yeni bağlantı' });
+  // The chosen value carries its label in `title`.
+  await expect(form.getByTitle('Anthropic', { exact: true })).toBeVisible();
+  await expect(form.getByTitle('Ollama', { exact: true })).toHaveCount(0);
+});
+
 test('shows "Invalid key" for a rejected key', async ({ page }) => {
   await openForm(page);
   await fillAndSave(page, 'gecersiz-anahtar');
