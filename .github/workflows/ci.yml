@@ -43,6 +43,11 @@ jobs:
         run: npm test
       - name: Derleme
         run: npm run build
+      # Size budget gate (AJA-5583, same approach as metafrappe/frontend AJA-1570).
+      # Measures the build output with gzip: initial load, largest chunk and total; JS, CSS and HTML.
+      # Limits: scripts/size-budget.json. Fails when a limit is exceeded.
+      - name: Boyut sınırı
+        run: npm run check:size
 
   # Browser tests are split into shards (AJA-961). A single Chromium job took 26 to 27 minutes
   # and hit the 30-minute limit. Each shard runs a slice of the tests.

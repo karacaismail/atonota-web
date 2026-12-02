@@ -116,7 +116,8 @@ describe('budget file', () => {
   it('holds every limit in one file with the rule text', () => {
     const budget = readBudgetFile(BUDGET_FILE);
     for (const key of LIMIT_KEYS) {
-      expect(Number.isInteger(budget.limits[key]) && budget.limits[key] > 0, key).toBe(true);
+      const limit = budget.limits[key] ?? 0;
+      expect(Number.isInteger(limit) && limit > 0, key).toBe(true);
     }
     expect(Object.keys(budget.limits).sort()).toEqual([...LIMIT_KEYS].sort());
   });
