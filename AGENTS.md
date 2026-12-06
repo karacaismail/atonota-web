@@ -118,7 +118,7 @@ Proje sahibinin genel kuralları bu depoda da geçerlidir. Orkestratör 26 Kası
 - Pane panelinde commit şu önekle atılır: `env -u GIT_COMMITTER_NAME -u GIT_COMMITTER_EMAIL git commit`.
 - `--no-verify` kullanılmaz. Yazar koruması atlatılmaz.
 - Secret, gerçek `.env` ve kişisel veri depoya girmez.
-- Depo herkese açıktır. Kodun lisansı MIT lisansıdır. Lisans metni kökteki `LICENSE` dosyasındadır. Lisansı yalnız proje sahibinin kararı değiştirir.
+- Depo herkese açıktır. Lisans sonraki iştir. Proje sahibi söylemeden lisans dosyası eklenmez ve lisans sorulmaz.
 
 ## Trunk tabanlı akış
 
