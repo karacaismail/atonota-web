@@ -7,6 +7,7 @@ import { ensureDesignStyles } from '@/design/css-variables';
 import { FocusDimOverlay } from '@/engines/focus-dim';
 import { startFocusMode } from '@/engines/focus-mode';
 import { startHitAreaEngine } from '@/engines/hit-area';
+import { startRestingPointer } from '@/engines/resting-pointer';
 
 import { LanguageProvider, useLocaleBundle, type SiteFormatting } from './locale';
 import { ThemeModeProvider, useThemeMode, type ThemeModeChoice } from './theme-mode';
@@ -88,8 +89,10 @@ export function AppProviders({
     if (!engines) return;
     const stopFocus = startFocusMode();
     const hit = startHitAreaEngine();
+    const stopPointer = startRestingPointer();
     return () => {
       stopFocus();
+      stopPointer();
       hit.stop();
     };
   }, [engines]);
