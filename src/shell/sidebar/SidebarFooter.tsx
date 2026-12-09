@@ -165,6 +165,7 @@ function SignOutButton({ rail, signOut }: { rail: boolean; signOut: () => Promis
     <div className="shell-signout">
       {toastHolder}
       <Button
+        className="shell-signout-btn"
         type="text"
         block={!rail}
         icon={<SignOut aria-hidden="true" />}
@@ -174,7 +175,7 @@ function SignOutButton({ rail, signOut }: { rail: boolean; signOut: () => Promis
         style={{ color: 'inherit', justifyContent: rail ? 'center' : 'flex-start' }}
         {...(rail ? { 'aria-label': t.footer.signOut } : {})}
       >
-        {rail ? null : t.footer.signOut}
+        {rail ? null : <span className="shell-signout-label">{t.footer.signOut}</span>}
       </Button>
       <span className="shell-vh" role="status">
         {phase === 'pending' ? t.footer.signingOut : ''}

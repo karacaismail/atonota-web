@@ -44,10 +44,12 @@ async function dimOn(page: Page) {
 
 test.describe('yardımcı panel', () => {
   test('fare üstüne gelince panel açılmaz', async ({ page }) => {
+    // Fake clock: a delayed hover timer would fire when the clock moves. The test does not wait.
+    await page.clock.install();
     const trigger = await ready(page);
     test.skip(!(await page.evaluate(() => matchMedia('(hover: hover)').matches)), 'hover yok');
     await trigger.hover();
-    await page.waitForTimeout(400);
+    await page.clock.runFor(400);
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');
     await expect(panel(page)).toBeHidden();
   });
@@ -241,17 +243,19 @@ test.describe('odak perdesi', () => {
       return;
     }
     // On wide screens the submenu panel and the workspace menu do not open an overlay.
+    // Fake clock: a late overlay timer would fire when the clock moves. The test does not wait.
+    await page.clock.install();
     await page.goto('/_demo/shell');
     const parent = page.getByRole('button', { name: 'Satış', exact: true });
     await parent.focus();
     await expect(page.getByRole('group', { name: 'Satış' })).toBeVisible();
-    await page.waitForTimeout(300);
+    await page.clock.runFor(300);
     expect(await dimOn(page)).toBe(false);
     await page.keyboard.press('Escape');
     const ws = page.locator('.shell-sb [aria-haspopup="menu"]').first();
     await ws.click();
     await expect(page.getByRole('menu').first()).toBeVisible();
-    await page.waitForTimeout(300);
+    await page.clock.runFor(300);
     expect(await dimOn(page)).toBe(false);
   });
 });

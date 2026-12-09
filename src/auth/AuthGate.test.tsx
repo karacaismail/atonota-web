@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -122,9 +122,17 @@ describe('AuthGate', () => {
         HttpResponse.json({ exc_type: 'Exception' }, { status: 500 }),
       ),
     );
-    setup();
+    const { session } = setup();
+    const requests = vi.spyOn(session.api, 'frappeDocument');
     await screen.findByRole('button', { name: 'AtonotA Login ile oturum aç' });
-    await new Promise((resolve) => setTimeout(resolve, 20));
+    // Condition, not a fixed wait: the platform list request has ended and the screen handled it.
+    await waitFor(() =>
+      expect(JSON.stringify(requests.mock.calls)).toContain('list_login_providers'),
+    );
+    await act(async () => {
+      await Promise.allSettled(requests.mock.results.map((result) => result.value as unknown));
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
     expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 

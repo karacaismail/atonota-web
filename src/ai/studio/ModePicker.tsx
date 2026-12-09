@@ -24,6 +24,7 @@ export function ModePicker({
         Kip
       </span>
       <Radio.Group
+        className="ai-mode-group"
         optionType="button"
         value={value}
         disabled={disabled}

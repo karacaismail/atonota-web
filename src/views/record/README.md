@@ -95,6 +95,7 @@ Yeni kayıt bilgilerini deneyen ekranın yolu şöyledir:
 
 Bu ekran, ortak API istemcisini sahte bir istemciyle değiştirir.
 Ekran, üretimde kullanılan yanıt denetimini çalıştırır.
+`lang` yazılmazsa deneme ekranı Türkçe açılır. Adrese `&lang=en` eklenirse ekran İngilizce açılır.
 Adrese `&context=empty` eklenirse bilgiler boş gelir.
 Adrese `&context=zero` eklenirse bakiye sıfır gelir.
 Adrese `&context=no-allocation` eklenirse izin türü ve bakiye boş gelir.
