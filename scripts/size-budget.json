@@ -1,0 +1,30 @@
+{
+  "rule": "Sınırı yalnız sistem mimarı yükseltir.",
+  "date": "2026-12-02",
+  "dateText": "2 Aralık 2026 Çarşamba",
+  "status": "Öneri. Sınırlar bugünkü ölçümün yaklaşık yüzde 5 üstündedir. metafrappe/frontend kapısıyla aynı yaklaşımdır (AJA-5142).",
+  "measuredOn": "2 Aralık 2026 Çarşamba günü main dd2d990 üretim derlemesi. Gzip düzeyi 9.",
+  "unit": "bayt. Raporda 1 KB 1.000 bayttır.",
+  "measured": {
+    "initialJsGzipBytes": 217836,
+    "initialCssGzipBytes": 7808,
+    "initialAllGzipBytes": 367037,
+    "singleJsGzipBytes": 74618,
+    "singleCssGzipBytes": 7808,
+    "totalJsGzipBytes": 682273,
+    "totalCssGzipBytes": 23516,
+    "totalHtmlGzipBytes": 696,
+    "totalAllGzipBytes": 847182
+  },
+  "limits": {
+    "initialJsGzipBytes": 229000,
+    "initialCssGzipBytes": 9000,
+    "initialAllGzipBytes": 386000,
+    "singleJsGzipBytes": 79000,
+    "singleCssGzipBytes": 9000,
+    "totalJsGzipBytes": 717000,
+    "totalCssGzipBytes": 25000,
+    "totalHtmlGzipBytes": 1000,
+    "totalAllGzipBytes": 890000
+  }
+}
